@@ -16,12 +16,15 @@ prettycol <- function(df){
   palette <- rep(palette, length.out = ncol(df))
 
   # convert to text
-  res <- lapply(df, as.character)
+  res <- lapply(df, format)
 
-  # then apply colours to cols:
-  res <- Map(function(col, colour) {
-    colour(col)
-  }, res, palette)
+  # pad and colour the values:
+  colname_lengths <- nchar(colnames(df))
+
+  res <- Map(function(col, colour, col_width) {
+    padded_col <- format(col, width = col_width)
+    colour(padded_col)
+  }, res, palette, colname_lengths)
 
   return(res)
 }
