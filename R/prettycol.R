@@ -1,5 +1,3 @@
-
-
 prettycol <- function(df, n_col=6){
 
   # generate a random pallete:
@@ -23,9 +21,11 @@ prettycol <- function(df, n_col=6){
   return(res)
 }
 
-prettycol(df=penguins)
+##############################
 
-# testing: paste0(unlist(head(prettycol(penguins))), collapse = " ") %>% cat()
+
+
+
 
 function(){
 
@@ -48,5 +48,11 @@ function(){
   penguins_text["island"] <- lapply(penguins_text["island"], crayon::green)
 
   lapply(penguins_text, cat)
+
+  # testing:
+
+  test_colours <- function(){
+    paste0(unlist(prettycol(penguins[1:20,])), collapse = " ") %>% cat()
+  }
 
 }
