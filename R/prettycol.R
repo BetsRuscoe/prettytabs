@@ -13,6 +13,7 @@ prettycol <- function(df, n_col=6){
   colname_lengths <- nchar(colnames(df))
 
   res <- Map(function(col, colour, col_width) {
+    col <- c(col_name, col)
     padded_col <- format(col, width = col_width)
     colour_fun <- crayon::make_style(colour)
     res <- colour_fun(padded_col)
