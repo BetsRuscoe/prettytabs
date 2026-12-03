@@ -1,16 +1,9 @@
 
 
-prettycol <- function(df){
+prettycol <- function(df, n_col=6){
 
-  # colour palette (to be replaced with a function that fetches a brewer palette or someth)
-  palette <- list(
-    crayon::red,
-    crayon::green,
-    crayon::blue,
-    crayon::yellow,
-    crayon::magenta,
-    crayon::cyan
-  )
+  # generate a random pallete:
+  palette <- rgb(runif(n_col), runif(n_col), runif(n_col))
 
   # make colours repeat if more columns than colours:
   palette <- rep(palette, length.out = ncol(df))
@@ -23,7 +16,8 @@ prettycol <- function(df){
 
   res <- Map(function(col, colour, col_width) {
     padded_col <- format(col, width = col_width)
-    colour(padded_col)
+    colour_fun <- crayon::make_style(colour)
+    res <- colour_fun(padded_col)
   }, res, palette, colname_lengths)
 
   return(res)
@@ -31,15 +25,19 @@ prettycol <- function(df){
 
 prettycol(df=penguins)
 
-
+# testing: paste0(unlist(head(prettycol(penguins))), collapse = " ") %>% cat()
 
 function(){
 
-  # generate a random pallete:
-  n <- 5
-  random_hex <- rgb(runif(n), runif(n), runif(n))
-  print(random_hex)
-  ###
+  # colour palette (to be replaced with a function that fetches a brewer palette or someth)
+  palette <- list(
+    crayon::red,
+    crayon::green,
+    crayon::blue,
+    crayon::yellow,
+    crayon::magenta,
+    crayon::cyan
+  )
 
 
   penguins_text <-
