@@ -1,7 +1,7 @@
-prettycol <- function(df, random_palette=random_palette(), n_col=6){
+prettycol <- function(df, random_pal=random_palette(), n_col=6){
 
   # make colours repeat if more columns than colours:
-  palette <- rep(random_palette, length.out = ncol(df))
+  palette <- rep(random_pal, length.out = ncol(df))
 
   # convert to text
   res <- lapply(df, format)
@@ -25,52 +25,52 @@ prettycol <- function(df, random_palette=random_palette(), n_col=6){
 
 
 
-function(){
-
-  # colour palette (to be replaced with a function that fetches a brewer palette or someth)
-  palette <- list(
-    crayon::red,
-    crayon::green,
-    crayon::blue,
-    crayon::yellow,
-    crayon::magenta,
-    crayon::cyan
-  )
-
-  penguins_text <-
-    penguins |>
-    lapply(FUN = format)
-
-  penguins_text["species"] <- lapply(penguins_text["species"], crayon::red)
-  penguins_text["island"] <- lapply(penguins_text["island"], crayon::green)
-
-  lapply(penguins_text, cat)
-
-  # testing::::::::::::::::::::::::::::::::::::
-
-  test_colours <- function(){
-    paste0(unlist(prettycol(penguins[1:20,])), collapse = " ") %>% cat()
-  }
-
-  # colour blind friendly stuff::::::::::::::::
-
-  # colourblind-friendly palettes displayed
-  display.brewer.all(colorblindFriendly = TRUE)
-  # colourblind-friendly palettes
-  cb_info <- subset(brewer.pal.info, colorblind == TRUE)
-  # all hex codes for all palettes (at max available colours per palette)
-  cb_hex_list <- mapply(
-    brewer.pal,
-    n = cb_info$maxcolors,
-    name = rownames(cb_info)
-  )
-  random_palette <- sample(cb_hex_list, 1)[[1]]
-
-  # Miles' fave colour (to be included in a palette: #15c25a) and number is 2
-  # Bets' fave colour (to be included in a palette: #8579c7)
-
-  # generate a random pallete:
-  #palette <- rgb(runif(n_col), runif(n_col), runif(n_col))
-
-
-}
+# function(){
+#
+#   # colour palette (to be replaced with a function that fetches a brewer palette or someth)
+#   palette <- list(
+#     crayon::red,
+#     crayon::green,
+#     crayon::blue,
+#     crayon::yellow,
+#     crayon::magenta,
+#     crayon::cyan
+#   )
+#
+#   penguins_text <-
+#     penguins |>
+#     lapply(FUN = format)
+#
+#   penguins_text["species"] <- lapply(penguins_text["species"], crayon::red)
+#   penguins_text["island"] <- lapply(penguins_text["island"], crayon::green)
+#
+#   lapply(penguins_text, cat)
+#
+#   # testing::::::::::::::::::::::::::::::::::::
+#
+#   test_colours <- function(){
+#     paste0(unlist(prettycol(penguins[1:20,])), collapse = " ") %>% cat()
+#   }
+#
+#   # colour blind friendly stuff::::::::::::::::
+#
+#   # colourblind-friendly palettes displayed
+#   display.brewer.all(colorblindFriendly = TRUE)
+#   # colourblind-friendly palettes
+#   cb_info <- subset(brewer.pal.info, colorblind == TRUE)
+#   # all hex codes for all palettes (at max available colours per palette)
+#   cb_hex_list <- mapply(
+#     brewer.pal,
+#     n = cb_info$maxcolors,
+#     name = rownames(cb_info)
+#   )
+#   random_palette <- sample(cb_hex_list, 1)[[1]]
+#
+#   # Miles' fave colour (to be included in a palette: #15c25a) and number is 2
+#   # Bets' fave colour (to be included in a palette: #8579c7)
+#
+#   # generate a random pallete:
+#   #palette <- rgb(runif(n_col), runif(n_col), runif(n_col))
+#
+#
+# }
