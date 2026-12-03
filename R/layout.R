@@ -24,17 +24,7 @@ layout <- function(colour_cols) {
 
 function() {
 
-  name_widths <-
-    names(penguins)
-
   colour_cols <-
-    lapply(penguins, format)
-
-  cat()
-
-  penguins |>
-    colnames() |>
-    nchar()
-
+    coloured_tab
 
 }
