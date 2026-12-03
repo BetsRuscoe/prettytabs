@@ -1,5 +1,8 @@
 # prettytabs
 
+<img width="1213" height="440" alt="image" src="https://github.com/user-attachments/assets/8ab0790a-98b7-4607-926e-6456870ccd9a" />
+
+
 ## Options
 
 - `prettytabs.header_divider` the divider between table header and columns. Defaults to "-".
