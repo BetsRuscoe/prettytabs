@@ -1,8 +1,15 @@
 Package: prettytabs
 Title: What the Package Does (One Line, Title Case)
 Version: 0.0.0.9000
-Authors@R: 
-    person("Bets", "Ruscoe", , "bets.ruscoe@monash.edu", role = c("aut", "cre"))
+Authors@R: c(
+    person("Bets", "Ruscoe", 
+           email = "bets.ruscoe@monash.edu",
+           role = c("aut", "cre")),
+    person("Miles", "McBain",
+           email = "miles.mcbain@gmail.com",
+           role = c("aut", "cre")),
+    person("Nicholas", "Tierney",
+           role = "ctb"))
 Description: What the package does (one paragraph).
 License: MIT + file LICENSE
 Encoding: UTF-8
