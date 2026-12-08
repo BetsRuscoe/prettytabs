@@ -17,7 +17,7 @@ get_palettes <- function() {
   palettes <- unique(c(brewer, hcl, ansi))
 
   # remove palettes with insufficient colour contrast:
-  palettes <- palettes[-c(9, 10, 11)]
+  palettes <- palettes[-c(4,8,9,10,11)]
 
   return(palettes)
 }
