@@ -1,5 +1,5 @@
 Package: prettytabs
-Title: Increase the readability of data in the R console
+Title: Enhance Data Readability in the R Console
 Version: 0.0.0.9000
 Authors@R: c(
     person("Bets", "Ruscoe", 
@@ -10,7 +10,9 @@ Authors@R: c(
            role = c("aut")),
     person("Nicholas", "Tierney",
            role = "ctb"))
-Description: What the package does (one paragraph).
+Description: Improves the readability of tabular data in the R console
+    through consistent alignment and column-wise colouring. Facilitates 
+    the inspection and exploration of data without leaving the console.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
